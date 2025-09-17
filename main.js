@@ -625,7 +625,36 @@ window.addEventListener('load', () => {
             if (dIndex+1 > max) { dIndex = max-1; dayApi.setIndex(dIndex, false); }
         };
 
+        let _adjusting = false;
         const updateUi = () => {
+            if (_adjusting) return; // prevent recursive adjustments
+            const ySel = years[yIndex];
+            const mSel = mIndex; // 0-based
+            const dSel = dIndex + 1;
+
+            // Enforce minimum date: no selections before today
+            const candidate = new Date(ySel, mSel, dSel);
+            if (candidate < minDate) {
+                _adjusting = true;
+                if (ySel === minYear) {
+                    if (mSel < minMonth) {
+                        // Move to current month and day
+                        mIndex = minMonth;
+                        monthApi.setIndex(mIndex, true);
+                        clampDay();
+                        if (dIndex + 1 < minDay) {
+                            dIndex = minDay - 1;
+                            dayApi.setIndex(dIndex, true);
+                        }
+                    } else if (mSel === minMonth && dSel < minDay) {
+                        dIndex = minDay - 1;
+                        dayApi.setIndex(dIndex, true);
+                    }
+                }
+                // Year is already >= minYear since list starts at minYear
+                _adjusting = false;
+            }
+
             const value = `${years[yIndex]}-${monthsNum[mIndex]}-${String(dIndex+1).padStart(2,'0')}`;
             const display = `${baseMonths[mIndex]} ${String(dIndex+1).padStart(2,'0')}, ${years[yIndex]}`;
             if (selectedTextEl) selectedTextEl.textContent = display;
