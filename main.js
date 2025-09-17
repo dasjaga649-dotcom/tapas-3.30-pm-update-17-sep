@@ -541,7 +541,7 @@ window.addEventListener('load', () => {
                     // wrap to closest presentation slot
                     if (delta > half) delta -= L;
                     if (delta < -half) delta += L;
-                    el.style.transition = animate ? 'transform 150ms ease' : 'none';
+                    el.style.transition = animate ? 'transform 220ms ease' : 'none';
                     el.style.transform = `translateY(${c + delta * h}px)`;
                     el.classList.toggle('centered', delta === 0);
                 });
