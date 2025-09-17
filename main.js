@@ -314,21 +314,25 @@ window.addEventListener('load', () => {
         row.className = 'inline-flight-form-row flex items-start w-full';
 
         row.innerHTML = `
-            <div class="bg-white p-4 rounded-2xl shadow-sm max-w-[90%] w-full">
+            <div class="bg-white p-4 rounded-2xl shadow-sm max-w-[90%] w-full flight-form-card">
                 <form class="flight-form space-y-3">
-                    <div class="flex gap-2">
-                        <div class="relative source-select flex-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="relative source-select">
+                            <label class="input-label text-xs text-gray-600 mb-1 block">From</label>
                             <input name="source" class="source-input border rounded-md p-2 w-full" placeholder="From (e.g. JFK)" value="JFK" required autocomplete="off" />
                             <div class="source-dropdown hidden absolute left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg max-h-56 overflow-y-auto z-40">
                                 <div class="px-4 py-2 text-xs text-gray-500 font-semibold">POPULAR CITIES</div>
                                 <ul class="source-options"></ul>
                             </div>
                         </div>
-                        <input name="destination" class="border rounded-md p-2 flex-1" placeholder="Destination (e.g. LAX)" value="LAX" required />
+                        <div>
+                            <label class="input-label text-xs text-gray-600 mb-1 block">To</label>
+                            <input name="destination" class="border rounded-md p-2 w-full" placeholder="Destination (e.g. LAX)" value="LAX" required />
+                        </div>
                     </div>
-                    <div class="flex gap-2 items-center">
-                        <div class="ios-picker-wrapper flex-1">
-                            <label class="text-xs text-gray-500">Departure Date</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-start">
+                        <div class="ios-picker-wrapper col-span-2">
+                            <label class="input-label text-xs text-gray-600 mb-1 block">Departure Date</label>
                             <div class="ios-picker mt-2">
                                 <div class="picker-column" data-type="month"></div>
                                 <div class="picker-column" data-type="day"></div>
@@ -338,7 +342,10 @@ window.addEventListener('load', () => {
                             <div class="selected-date mt-2 text-sm text-gray-600" aria-live="polite"></div>
                             <input type="hidden" name="departureDate" class="departure-date-hidden" value="" />
                         </div>
-                        <input name="adults" type="number" min="1" class="border rounded-md p-2 w-28" value="1" required />
+                        <div>
+                            <label class="input-label text-xs text-gray-600 mb-1 block">Adults</label>
+                            <input name="adults" type="number" min="1" class="border rounded-md p-2 w-full" value="1" required />
+                        </div>
                     </div>
                     <div class="flex items-center gap-2 justify-end">
                         <button type="button" class="cancel-flight bg-gray-100 text-gray-700 px-3 py-1 rounded-md">Cancel</button>
