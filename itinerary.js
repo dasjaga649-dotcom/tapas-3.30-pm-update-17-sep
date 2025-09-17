@@ -250,7 +250,7 @@ const renderHotels = (hotelRecommendations) => {
                 <img class="travel-card-image" src="${imageUrl}" alt="${hotel.name}">
                 <div class="travel-card-info-top">
                     <div class="attraction-icon bg-gray-900 text-white flex items-center space-x-1">
-                        <i class="fas fa-dollar-sign"></i><span>${hotel.price}</span>
+                        <i class="fas fa-rupee-sign"></i><span>${hotel.price}</span>
                     </div>
                     <div class="attraction-rating flex items-center space-x-1">
                         <i class="fas fa-star text-yellow-400"></i><span>${hotel.rating || 'N/A'}</span>
