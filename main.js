@@ -669,6 +669,9 @@ window.addEventListener('load', () => {
             const h = getYearItemH();
             yearCol.scrollTop = Math.max(0, yIndex) * h;
             updateUi();
+            // mark centered year item
+            const yearItemsInit = Array.from(yearCol.querySelectorAll('.picker-item'));
+            yearItemsInit.forEach((it, i) => it.classList.toggle('centered', i === yIndex));
         });
     };
 
