@@ -22,7 +22,7 @@ const safeText = (val) => {
 const getCardHtml = (item) => {
     const imageUrl = (item.imageLinks && item.imageLinks.length > 0 ? item.imageLinks[0] : (item.imagelinks && item.imagelinks[0])) || imageComingSoon;
     const ratingHtml = item.rating ? `<div class="attraction-rating flex items-center space-x-1"><i class="fas fa-star text-yellow-400"></i><span>${item.rating}</span></div>` : '';
-    const priceHtml = item.price ? `<div class="attraction-icon bg-gray-900 text-white flex items-center space-x-1"><i class="fas fa-dollar-sign"></i><span>${item.price}</span></div>` : '';
+    const priceHtml = item.price ? `<div class="attraction-icon bg-gray-900 text-white flex items-center space-x-1"><i class="fas fa-rupee-sign"></i><span>${item.price}</span></div>` : '';
     const name = safeText(item.name);
     const description = safeText(item.description);
 
