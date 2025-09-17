@@ -270,6 +270,25 @@ p {
   }
 }
 
+/* Prevent horizontal overflow in messages and inline forms */
+#chat-messages { overflow-x: hidden; }
+.inline-flight-form-row { box-sizing: border-box; width: 100%; padding: 0 8px; }
+.flight-form-card { max-width: 640px; margin: 0 auto; padding: 1rem; }
+
+/* Ensure intro section has consistent padding and spacing from chat */
+#intro-section { padding: 2.5rem; margin-right: 1rem; }
+
+/* Slightly tighten layout on desktop so both panels have good spacing */
+@media (min-width: 768px) {
+  .phone-view { max-width: 420px; }
+  .desktop-view { width: 85%; }
+  #intro-section { padding: 2.75rem; }
+}
+
+/* Ensure forms and inputs have consistent vertical spacing */
+.flight-form .input-label { margin-bottom: 6px; display: block; }
+.flight-form input[type="text"], .flight-form input[type="number"], .flight-form input[type="email"], .flight-form .source-input { width: 100%; box-sizing: border-box; }
+
 /* Carousel and Filtering Styles */
 .carousel {
   -webkit-overflow-scrolling: touch;
