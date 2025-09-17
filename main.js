@@ -351,8 +351,8 @@ window.addEventListener('load', () => {
         chatMessages.appendChild(row);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        // Initialize iOS-style picker with defaults
-        initIosPickerV2(row, '2025-12-31');
+        // Initialize iOS-style picker starting from today (no past dates allowed)
+        initIosPickerV2(row);
         // Initialize source dropdown
         initSourceDropdown(row);
 
