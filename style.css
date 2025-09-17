@@ -595,13 +595,14 @@ input[type="checkbox"]:checked + .collapse-title:after {
 .quick-actions { z-index: 1; }
 
 /* iOS-style wheel picker styles (improved for true spinning wheel look) */
-.ios-picker { display: flex; gap: 8px; align-items: center; position: relative; height: 180px; padding: 8px; background: linear-gradient(180deg,#ffffff,#fbfdff); border-radius: 12px; box-shadow: 0 10px 30px rgba(2,6,23,0.06); }
-.picker-column { flex: 0 0 auto; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; -ms-overflow-style: none; scrollbar-width: none; }
+.ios-picker { display: flex; gap: 8px; align-items: center; position: relative; height: 180px; padding: 8px; background: linear-gradient(180deg,#ffffff,#fbfdff); border-radius: 12px; box-shadow: 0 10px 30px rgba(2,6,23,0.06); max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.picker-column { flex: 0 0 auto; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; -ms-overflow-style: none; scrollbar-width: none; min-width: 0; }
 .picker-column::-webkit-scrollbar { display: none; }
-.picker-column[data-type="month"] { width: 90px; }
-.picker-column[data-type="day"] { width: 68px; }
-.picker-column[data-type="year"] { width: 80px; }
-.picker-column .picker-item { scroll-snap-align: center; height: 44px; display:flex; align-items:center; justify-content:center; font-size:15px; color:#6b7280; transition: color .12s ease, transform .12s ease; }
+/* Use percentage widths so the picker fits on small screens */
+.picker-column[data-type="month"] { flex: 0 0 45%; max-width: 45%; }
+.picker-column[data-type="day"] { flex: 0 0 18%; max-width: 18%; }
+.picker-column[data-type="year"] { flex: 0 0 33%; max-width: 33%; }
+.picker-column .picker-item { scroll-snap-align: center; height: 44px; display:flex; align-items:center; justify-content:center; font-size:15px; color:#6b7280; transition: color .12s ease, transform .12s ease; box-sizing: border-box; padding: 0 6px; text-align: center; }
 /* Emphasize center item via overlay indicator */
 .picker-center-indicator { position: absolute; left: 8px; right: 8px; top: 50%; height: 44px; margin-top: -22px; border-top: 1px solid rgba(0,0,0,0.06); border-bottom: 1px solid rgba(0,0,0,0.06); border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); pointer-events: none; }
 /* Use a subtle mask to fade items above/below center */
@@ -609,7 +610,23 @@ input[type="checkbox"]:checked + .collapse-title:after {
 .ios-picker::before { top: 0; background: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255,255,255,0)); }
 .ios-picker::after { bottom: 0; background: linear-gradient(to top, rgba(255,255,255,1), rgba(255,255,255,0)); }
 /* Make center item visually pop when scrolled into view via JS (we rely on scroll-snapping) */
-.picker-column .picker-item.centered { color:#111827; font-weight:600; transform: scale(1.03); }
+.picker-column .picker-item.centered { color:#111827; font-weight:700; transform: scale(1.04); }
+
+/* Reduce height and font on very small screens */
+@media (max-width: 480px) {
+  .ios-picker { height: 140px; padding: 6px; }
+  .picker-column .picker-item { height: 36px; font-size: 14px; }
+  .picker-center-indicator { height: 36px; margin-top: -18px; }
+  .picker-column[data-type="month"] { flex-basis: 48%; max-width: 48%; }
+  .picker-column[data-type="day"] { flex-basis: 20%; max-width: 20%; }
+  .picker-column[data-type="year"] { flex-basis: 32%; max-width: 32%; }
+}
+
+/* Ensure the flight form card doesn't overflow horizontally */
+.flight-form-card { box-sizing: border-box; overflow: hidden; width: 100%; }
+
+/* Input label styles */
+.input-label { font-weight: 600; color: #374151; }
 
 /* Source dropdown styles */
 .source-dropdown { font-family: inherit; }
