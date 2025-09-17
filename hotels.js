@@ -51,7 +51,7 @@ const getCardHtml = (hotel) => {
     const name = safeText(hotel.name);
     const website = hotel.link || hotel.website || hotel.url || '';
 
-    const priceHtml = price ? `<div class="attraction-icon bg-gray-900 text-white flex items-center"><i class="fas fa-dollar-sign"></i><span>${price}</span></div>` : '';
+    const priceHtml = price ? `<div class="attraction-icon bg-gray-900 text-white flex items-center"><i class="fas fa-rupee-sign"></i><span>${price}</span></div>` : '';
     const ratingHtml = rating ? `<div class="attraction-rating flex items-center space-x-1"><span>${rating}</span><i class="fas fa-star text-yellow-400"></i></div>` : '';
 
     return `
