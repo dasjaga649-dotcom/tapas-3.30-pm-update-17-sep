@@ -365,7 +365,8 @@ window.addEventListener('load', () => {
             e.preventDefault();
             const formData = new FormData(form);
 
-            const departureDate = getIosPickerDate(row) || (formData.get('departureDate') || '2025-12-31');
+            const todayStr = new Date().toISOString().slice(0,10);
+            const departureDate = getIosPickerDate(row) || (formData.get('departureDate') || todayStr);
 
             const payload = {
                 source: formData.get('source') || 'JFK',
