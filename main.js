@@ -614,6 +614,9 @@ window.addEventListener('load', () => {
             yearCol.scrollTo({ top: yIndex * h, behavior: 'smooth' });
             clampDay();
             updateUi();
+            // Ensure the centered year visually appears bold/dark
+            const yearItems = Array.from(yearCol.querySelectorAll('.picker-item'));
+            yearItems.forEach((it, i) => it.classList.toggle('centered', i === yIndex));
         };
         yearCol.addEventListener('scroll', () => {
             if (yearCol._t) clearTimeout(yearCol._t);
