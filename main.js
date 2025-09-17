@@ -564,7 +564,7 @@ window.addEventListener('load', () => {
             const onMove = (y) => {
                 const h = getItemH();
                 acc += y;
-                while (Math.abs(acc) >= h/2) {
+                while (Math.abs(acc) >= h) {
                     step(acc > 0 ? -1 : 1);
                     acc += acc > 0 ? -h : h;
                 }
