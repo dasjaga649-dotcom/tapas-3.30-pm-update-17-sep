@@ -314,21 +314,25 @@ window.addEventListener('load', () => {
         row.className = 'inline-flight-form-row flex items-start w-full';
 
         row.innerHTML = `
-            <div class="bg-white p-4 rounded-2xl shadow-sm max-w-[90%] w-full">
+            <div class="bg-white p-4 rounded-2xl shadow-sm max-w-[90%] w-full flight-form-card">
                 <form class="flight-form space-y-3">
-                    <div class="flex gap-2">
-                        <div class="relative source-select flex-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="relative source-select">
+                            <label class="input-label text-xs text-gray-600 mb-1 block">From</label>
                             <input name="source" class="source-input border rounded-md p-2 w-full" placeholder="From (e.g. JFK)" value="JFK" required autocomplete="off" />
                             <div class="source-dropdown hidden absolute left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg max-h-56 overflow-y-auto z-40">
                                 <div class="px-4 py-2 text-xs text-gray-500 font-semibold">POPULAR CITIES</div>
                                 <ul class="source-options"></ul>
                             </div>
                         </div>
-                        <input name="destination" class="border rounded-md p-2 flex-1" placeholder="Destination (e.g. LAX)" value="LAX" required />
+                        <div>
+                            <label class="input-label text-xs text-gray-600 mb-1 block">To</label>
+                            <input name="destination" class="border rounded-md p-2 w-full" placeholder="Destination (e.g. LAX)" value="LAX" required />
+                        </div>
                     </div>
-                    <div class="flex gap-2 items-center">
-                        <div class="ios-picker-wrapper flex-1">
-                            <label class="text-xs text-gray-500">Departure Date</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-start">
+                        <div class="ios-picker-wrapper col-span-2">
+                            <label class="input-label text-xs text-gray-600 mb-1 block">Departure Date</label>
                             <div class="ios-picker mt-2">
                                 <div class="picker-column" data-type="month"></div>
                                 <div class="picker-column" data-type="day"></div>
@@ -338,7 +342,10 @@ window.addEventListener('load', () => {
                             <div class="selected-date mt-2 text-sm text-gray-600" aria-live="polite"></div>
                             <input type="hidden" name="departureDate" class="departure-date-hidden" value="" />
                         </div>
-                        <input name="adults" type="number" min="1" class="border rounded-md p-2 w-28" value="1" required />
+                        <div>
+                            <label class="input-label text-xs text-gray-600 mb-1 block">Adults</label>
+                            <input name="adults" type="number" min="1" class="border rounded-md p-2 w-full" value="1" required />
+                        </div>
                     </div>
                     <div class="flex items-center gap-2 justify-end">
                         <button type="button" class="cancel-flight bg-gray-100 text-gray-700 px-3 py-1 rounded-md">Cancel</button>
@@ -351,8 +358,8 @@ window.addEventListener('load', () => {
         chatMessages.appendChild(row);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        // Initialize iOS-style picker with defaults
-        initIosPickerV2(row, '2025-12-31');
+        // Initialize iOS-style picker starting from today (no past dates allowed)
+        initIosPickerV2(row);
         // Initialize source dropdown
         initSourceDropdown(row);
 
@@ -365,7 +372,8 @@ window.addEventListener('load', () => {
             e.preventDefault();
             const formData = new FormData(form);
 
-            const departureDate = getIosPickerDate(row) || (formData.get('departureDate') || '2025-12-31');
+            const todayStr = new Date().toISOString().slice(0,10);
+            const departureDate = getIosPickerDate(row) || (formData.get('departureDate') || todayStr);
 
             const payload = {
                 source: formData.get('source') || 'JFK',
@@ -510,9 +518,13 @@ window.addEventListener('load', () => {
         const baseMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         const monthsNum = ['01','02','03','04','05','06','07','08','09','10','11','12'];
         const baseDays = Array.from({length:31}, (_,i)=>String(i+1));
-        const currentYear = new Date().getFullYear();
+        const minDate = new Date();
+        minDate.setHours(0,0,0,0);
+        const minYear = minDate.getFullYear();
+        const minMonth = minDate.getMonth();
+        const minDay = minDate.getDate();
         const years = [];
-        for (let y=currentYear-50; y<=currentYear+50; y++) years.push(y);
+        for (let y=minYear; y<=minYear+50; y++) years.push(y);
 
         // Helper: build column with values (no duplicates) and enable circular navigation
         const setupLoopingColumn = (col, values, initialIndex, onIndexChange) => {
@@ -536,7 +548,7 @@ window.addEventListener('load', () => {
                     // wrap to closest presentation slot
                     if (delta > half) delta -= L;
                     if (delta < -half) delta += L;
-                    el.style.transition = animate ? 'transform 150ms ease' : 'none';
+                    el.style.transition = animate ? 'transform 220ms ease' : 'none';
                     el.style.transform = `translateY(${c + delta * h}px)`;
                     el.classList.toggle('centered', delta === 0);
                 });
@@ -559,7 +571,7 @@ window.addEventListener('load', () => {
             const onMove = (y) => {
                 const h = getItemH();
                 acc += y;
-                while (Math.abs(acc) >= h/2) {
+                while (Math.abs(acc) >= h) {
                     step(acc > 0 ? -1 : 1);
                     acc += acc > 0 ? -h : h;
                 }
@@ -609,6 +621,9 @@ window.addEventListener('load', () => {
             yearCol.scrollTo({ top: yIndex * h, behavior: 'smooth' });
             clampDay();
             updateUi();
+            // Ensure the centered year visually appears bold/dark
+            const yearItems = Array.from(yearCol.querySelectorAll('.picker-item'));
+            yearItems.forEach((it, i) => it.classList.toggle('centered', i === yIndex));
         };
         yearCol.addEventListener('scroll', () => {
             if (yearCol._t) clearTimeout(yearCol._t);
@@ -620,7 +635,36 @@ window.addEventListener('load', () => {
             if (dIndex+1 > max) { dIndex = max-1; dayApi.setIndex(dIndex, false); }
         };
 
+        let _adjusting = false;
         const updateUi = () => {
+            if (_adjusting) return; // prevent recursive adjustments
+            const ySel = years[yIndex];
+            const mSel = mIndex; // 0-based
+            const dSel = dIndex + 1;
+
+            // Enforce minimum date: no selections before today
+            const candidate = new Date(ySel, mSel, dSel);
+            if (candidate < minDate) {
+                _adjusting = true;
+                if (ySel === minYear) {
+                    if (mSel < minMonth) {
+                        // Move to current month and day
+                        mIndex = minMonth;
+                        monthApi.setIndex(mIndex, true);
+                        clampDay();
+                        if (dIndex + 1 < minDay) {
+                            dIndex = minDay - 1;
+                            dayApi.setIndex(dIndex, true);
+                        }
+                    } else if (mSel === minMonth && dSel < minDay) {
+                        dIndex = minDay - 1;
+                        dayApi.setIndex(dIndex, true);
+                    }
+                }
+                // Year is already >= minYear since list starts at minYear
+                _adjusting = false;
+            }
+
             const value = `${years[yIndex]}-${monthsNum[mIndex]}-${String(dIndex+1).padStart(2,'0')}`;
             const display = `${baseMonths[mIndex]} ${String(dIndex+1).padStart(2,'0')}, ${years[yIndex]}`;
             if (selectedTextEl) selectedTextEl.textContent = display;
@@ -632,6 +676,9 @@ window.addEventListener('load', () => {
             const h = getYearItemH();
             yearCol.scrollTop = Math.max(0, yIndex) * h;
             updateUi();
+            // mark centered year item
+            const yearItemsInit = Array.from(yearCol.querySelectorAll('.picker-item'));
+            yearItemsInit.forEach((it, i) => it.classList.toggle('centered', i === yIndex));
         });
     };
 
@@ -658,7 +705,9 @@ window.addEventListener('load', () => {
         const dayIdx = ((dayIdxRaw % baseDays.length) + baseDays.length) % baseDays.length;
 
         const monthsNum = ['01','02','03','04','05','06','07','08','09','10','11','12'];
-        const years = Array.from({length:101}, (_,i)=>new Date().getFullYear()-50 + i);
+        const currentYear = new Date().getFullYear();
+        const minYear = currentYear;
+        const years = Array.from({length:51}, (_,i)=>minYear + i);
         const y = years[yearIdx] || years[0];
         const m = monthsNum[monthIdx] || '01';
         const d = String((dayIdx+1)).padStart(2,'0');
