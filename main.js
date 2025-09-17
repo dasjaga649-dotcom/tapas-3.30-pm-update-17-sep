@@ -692,7 +692,9 @@ window.addEventListener('load', () => {
         const dayIdx = ((dayIdxRaw % baseDays.length) + baseDays.length) % baseDays.length;
 
         const monthsNum = ['01','02','03','04','05','06','07','08','09','10','11','12'];
-        const years = Array.from({length:101}, (_,i)=>new Date().getFullYear()-50 + i);
+        const currentYear = new Date().getFullYear();
+        const minYear = currentYear;
+        const years = Array.from({length:51}, (_,i)=>minYear + i);
         const y = years[yearIdx] || years[0];
         const m = monthsNum[monthIdx] || '01';
         const d = String((dayIdx+1)).padStart(2,'0');
