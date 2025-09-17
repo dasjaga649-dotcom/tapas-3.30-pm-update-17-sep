@@ -511,9 +511,13 @@ window.addEventListener('load', () => {
         const baseMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         const monthsNum = ['01','02','03','04','05','06','07','08','09','10','11','12'];
         const baseDays = Array.from({length:31}, (_,i)=>String(i+1));
-        const currentYear = new Date().getFullYear();
+        const minDate = new Date();
+        minDate.setHours(0,0,0,0);
+        const minYear = minDate.getFullYear();
+        const minMonth = minDate.getMonth();
+        const minDay = minDate.getDate();
         const years = [];
-        for (let y=currentYear-50; y<=currentYear+50; y++) years.push(y);
+        for (let y=minYear; y<=minYear+50; y++) years.push(y);
 
         // Helper: build column with values (no duplicates) and enable circular navigation
         const setupLoopingColumn = (col, values, initialIndex, onIndexChange) => {
